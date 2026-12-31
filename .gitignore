@@ -1,0 +1,12 @@
+build/
+*.xcodeproj/
+.build/
+.swiftpm/
+DerivedData/
+*.ipa
+__pycache__/
+.DS_Store
+prototype/tiles/
+prototype/__pycache__/
+Config/Signing.xcconfig
+*.p8

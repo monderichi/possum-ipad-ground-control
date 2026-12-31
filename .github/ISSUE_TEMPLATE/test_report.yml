@@ -1,0 +1,19 @@
+name: Test report
+description: You tried the app on an iPad or with a vehicle. Also useful when everything worked.
+labels: [test report]
+body:
+  - type: input
+    id: version
+    attributes: {label: App version}
+    validations: {required: true}
+  - type: input
+    id: ipad
+    attributes: {label: iPad and iPadOS version}
+    validations: {required: true}
+  - type: input
+    id: vehicle
+    attributes: {label: "Vehicle, flight controller and ArduPilot version"}
+  - type: textarea
+    id: result
+    attributes: {label: "What did you try, and did it work?", description: "Bench or flight? The step numbers of TESTING.md are enough."}
+    validations: {required: true}

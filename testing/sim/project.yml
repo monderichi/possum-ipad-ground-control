@@ -1,0 +1,48 @@
+# Test-only XcodeGen spec: the unmodified app sources + a break-test XCUITest target.
+# Generated into testing/.build/sim by `testing/sim/sim.sh uitest`; the app's own project.yml is untouched.
+name: PossumPilotBreakTest
+options:
+  bundleIdPrefix: io.github.possumpilot
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  MAVLinkKit:
+    path: ../../Packages/MAVLinkKit
+targets:
+  PossumPilot:
+    type: application
+    platform: iOS
+    sources: [{path: ../../App}, {path: ../../LICENSE, buildPhase: resources}]
+    dependencies: [{package: MAVLinkKit}]
+    settings:
+      base:
+        PRODUCT_NAME: PossumPilot
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.possumpilot.app
+        INFOPLIST_FILE: $(SRCROOT)/../../../Config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGNING_ALLOWED: NO
+      configs:
+        Debug:
+          # XcodeGen 2.49+ no longer adds DEBUG itself; without it LaunchHook/RootView treat this as a release build
+          # (first-launch safety notice covers the Connect sheet, launch hooks are ignored).
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+  BreakTestUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [{path: UITests}]
+    dependencies: [{target: PossumPilot}]
+    settings:
+      base:
+        PRODUCT_NAME: BreakTestUITests  # XcodeGen 2.49+ no longer defaults this; an empty name breaks the build
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  BreakTest:
+    build: {targets: {PossumPilot: all, BreakTestUITests: [test]}}
+    test: {targets: [BreakTestUITests]}

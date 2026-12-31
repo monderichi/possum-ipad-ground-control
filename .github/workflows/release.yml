@@ -1,0 +1,41 @@
+# Builds the unsigned app and publishes it with the source file for SideStore and AltStore.
+# By hand only: Actions > Release > Run workflow. Runs only in a public repository, where standard macOS runners are free.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What is new, in one or two sentences
+        required: true
+
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NOTES: ${{ inputs.notes }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: swift test --package-path Packages/MAVLinkKit
+      - name: Build the app
+        run: |
+          brew install xcodegen
+          BUILD="$(date -u +%Y%m%d%H%M)"
+          GITHUB_RUN_NUMBER="$BUILD" scripts/package_ipa.sh
+          VERSION="$(sed -n 's/.*MARKETING_VERSION: *"\(.*\)".*/\1/p' project.yml)"
+          echo "TAG=v$VERSION-build$BUILD" >> "$GITHUB_ENV"
+      - name: Source file for SideStore and AltStore
+        run: |
+          python3 tools/make_app_source.py build/PossumPilot-iPad-Sideloadly.ipa \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/PossumPilot-iPad-Sideloadly.ipa" \
+            --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --out build/apps.json
+      - name: Publish
+        run: |
+          gh release create "$TAG" build/PossumPilot-iPad-Sideloadly.ipa build/apps.json \
+            --target "$GITHUB_SHA" --title "Possum Pilot ${TAG#v}" --notes "$NOTES"

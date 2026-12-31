@@ -1,0 +1,13 @@
+name: Idea
+description: Something the app should do
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes: {label: "What do you want to do?", description: "The problem first, then your idea. docs/ROADMAP.md lists what is already planned."}
+    validations: {required: true}
+  - type: checkboxes
+    id: help
+    attributes:
+      label: "Can you help?"
+      options: [{label: I can test it on a real vehicle}, {label: I can write code}, {label: I can translate}]

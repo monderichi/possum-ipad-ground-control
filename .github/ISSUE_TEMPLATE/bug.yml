@@ -1,0 +1,36 @@
+name: Something does not work
+description: A crash, a wrong value, a button that does nothing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problem? Please use **Security > Report a vulnerability** instead. Logs and pictures can show where you fly."
+  - type: textarea
+    id: what
+    attributes: {label: "What happened, and what did you expect?"}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: "How can we repeat it?"}
+  - type: input
+    id: version
+    attributes: {label: App version, description: Tap the i in the top bar}
+    validations: {required: true}
+  - type: input
+    id: ipad
+    attributes: {label: iPad and iPadOS version}
+    validations: {required: true}
+  - type: input
+    id: vehicle
+    attributes: {label: Vehicle and ArduPilot version, placeholder: "Copter 4.7.3, or: demo flight"}
+  - type: dropdown
+    id: link
+    attributes:
+      label: Connection
+      options: [None or demo, Wi-Fi UDP, TCP, ExpressLRS Wi-Fi, Bluetooth LE, 4G over a VPN]
+  - type: dropdown
+    id: danger
+    attributes:
+      label: "Did a vehicle do something you did not command?"
+      options: ["No", "Yes"]
+    validations: {required: true}

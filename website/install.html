@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Possum Pilot on your iPad</title>
+<meta name="description" content="How to install the free iPad app Possum Pilot with Sideloadly or SideStore and a free Apple Account.">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav><a class="brand" href="index.html"><img src="img/logo.webp" width="32" height="32" alt="">Possum Pilot</a><a href="install.html" aria-current="page">Install</a><a href="support.html">Help</a><a href="safety.html">Safety</a><a href="https://github.com/monderichi/possum-ipad-ground-control">GitHub</a></nav>
+</header>
+<main>
+<h1>Install Possum Pilot</h1>
+<p>The app is free. It is not in the App Store, so you put it on the iPad yourself with a free program and your own free Apple Account (Apple ID). You pay nothing, to us or to Apple.</p>
+<div class="buttons" style="justify-content:flex-start"><a class="button main" href="https://github.com/monderichi/possum-ipad-ground-control/releases">Download the app file</a><a class="button" href="https://sideloadly.io">Get Sideloadly</a></div>
+<h2>What you need</h2>
+<ul>
+<li>An iPad with iPadOS 16 or later, and its USB cable</li>
+<li>A computer with Windows 7 or later, or a Mac</li>
+<li>A free Apple Account. You type its password into Sideloadly, a program of another company that we cannot check. If you do not like that, make a second Apple Account just for this.</li>
+</ul>
+<h2>With Sideloadly</h2>
+<ol class="steps">
+<li><b>On Windows, install iTunes and iCloud from Apple's website</b>, not from the Microsoft Store. The links are on the Sideloadly page. A Mac does not need this.</li>
+<li><b>Install Sideloadly</b> from <a href="https://sideloadly.io">sideloadly.io</a>.</li>
+<li><b>Download</b> <code>PossumPilot-iPad-Sideloadly.ipa</code> from the <a href="https://github.com/monderichi/possum-ipad-ground-control/releases">releases page</a>. Take it only from there.</li>
+<li><b>Connect the iPad</b> with the cable, unlock it and tap Trust.</li>
+<li><b>Drag the file</b> into Sideloadly, enter your Apple Account and click Start. Enter the password and the code that Apple sends you, and wait until it is done.</li>
+<li><b>Trust it:</b> on the iPad, open Settings, General, VPN &amp; Device Management, tap your Apple Account and then Trust.</li>
+<li><b>Switch on Developer Mode:</b> Settings, Privacy &amp; Security, Developer Mode. The iPad restarts and asks once more.</li>
+<li><b>Open Possum Pilot.</b> When you connect for the first time, allow Local Network. Otherwise no Wi-Fi connection works.</li>
+</ol>
+<div class="note"><p><b>Renew it every 7 days.</b> That is Apple's limit for free accounts; after it the app does not open. Connect the iPad and click Start in Sideloadly again, with the same Apple Account and without deleting the app. Your logs, parameters and missions stay. Sideloadly can also renew it by itself while your computer is on. Do it the day before you fly, not at the field.</p></div>
+<h2>With SideStore</h2>
+<p>SideStore needs a computer only once and then renews the app on the iPad itself. We have not tried this way yet. Follow the <a href="https://docs.sidestore.io/docs/installation/prerequisites">SideStore guide</a>, then add this source:</p>
+<p><code>https://github.com/monderichi/possum-ipad-ground-control/releases/latest/download/apps.json</code></p>
+<h2>If something goes wrong</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>Sideloadly does not see the iPad</td><td>Unlock it, tap Trust, try another cable. On Windows check that iTunes comes from Apple's website.</td></tr>
+<tr><td>"Untrusted Developer"</td><td>Step 6.</td></tr>
+<tr><td>The app does not open any more</td><td>The 7 days are over: renew it. Do not delete it, that deletes your logs too.</td></tr>
+<tr><td>A message about the maximum number of apps</td><td>A free account allows 3 such apps on an iPad. Remove one.</td></tr>
+<tr><td>Your logs are gone, or the app is there twice</td><td>It was installed with another Apple Account. Go back to the first one.</td></tr>
+<tr><td>The app finds no vehicle</td><td>Allow Local Network for Possum Pilot in the iPad's Settings, then see <a href="support.html">Help</a>.</td></tr>
+</table></div>
+<p>The same guide as a text file: <a href="https://github.com/monderichi/possum-ipad-ground-control/blob/main/INSTALL.md">INSTALL.md</a>.</p>
+</main>
+<footer>
+<p><a href="privacy.html">Privacy</a> <a href="terms.html">Licence</a> <a href="credits.html">Credits</a> <a href="https://github.com/monderichi/possum-ipad-ground-control">Source code</a></p>
+<p>Free and open source, made by volunteers. Not affiliated with or endorsed by ArduPilot or Apple. No cookies, no analytics.</p>
+</footer>
+</body>
+</html>

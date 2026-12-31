@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help - Possum Pilot</title>
+<meta name="description" content="First help for Possum Pilot, and where to ask.">
+<link rel="icon" href="img/logo.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav><a class="brand" href="index.html"><img src="img/logo.webp" width="32" height="32" alt="">Possum Pilot</a><a href="install.html">Install</a><a href="support.html" aria-current="page">Help</a><a href="safety.html">Safety</a><a href="https://github.com/monderichi/possum-ipad-ground-control">GitHub</a></nav>
+</header>
+<main>
+<h1>Help</h1>
+<p>Possum Pilot is made by volunteers. Ask or report a problem in the <a href="https://github.com/monderichi/possum-ipad-ground-control/issues">list of issues on GitHub</a>; you need a free GitHub account, and everybody can read what you write. Tell us your iPad model, the app version (tap the i in the top bar), how you connect, and what the vehicle is.</p>
+<p>Attach a log only if everybody may see where you flew: logs contain GPS positions. They are in the Files app under On My iPad, Possum Pilot, logs.</p>
+<h2>Installing</h2>
+<p>See the <a href="install.html">installation guide</a>. <b>The app does not open any more?</b> After 7 days it has to be renewed with Sideloadly, SideStore or AltStore. Do that the day before you fly. Do not delete the app first: that also deletes your logs.</p>
+<h2>Try the app without a vehicle</h2>
+<p>On the Connect screen, tap "Try the demo". It replays a recorded simulator flight and sends nothing to any vehicle.</p>
+<h2>Connecting</h2>
+<ul>
+<li>Wi-Fi telemetry module: choose UDP listen, port 14550.</li>
+<li>TCP: enter the address and port of your bridge, for example port 5760.</li>
+<li>ExpressLRS: join the Wi-Fi of the transmitter ("ExpressLRS TX Backpack"), then choose ExpressLRS WiFi.</li>
+<li>Bluetooth: only Bluetooth LE modules work. Modules with classic Bluetooth (SPP) do not work with iPad apps.</li>
+<li>4G: only through a VPN such as Tailscale or WireGuard. MAVLink has no password, so never open its port to the internet.</li>
+</ul>
+<h2>Common problems</h2>
+<p><b>The vehicle is not found.</b> Check the link type and port. In the iPad's Settings, open Privacy &amp; Security, Local Network, and allow Possum Pilot.</p>
+<p><b>Parameters have no descriptions.</b> On the Params screen, tap "Download parameter descriptions". This needs the internet once.</p>
+<p><b>Some settings are locked.</b> Novice mode limits speed and height and locks parameters. Switch to Pro in the top bar. Setup is also locked while the vehicle is armed.</p>
+<h2 id="security">Reporting a security problem</h2>
+<p>Please do not write it in a public issue. On GitHub, open the <a href="https://github.com/monderichi/possum-ipad-ground-control/security">Security page</a> and choose "Report a vulnerability".</p>
+</main>
+<footer>
+<p><a href="privacy.html">Privacy</a> <a href="terms.html">Licence</a> <a href="credits.html">Credits</a> <a href="https://github.com/monderichi/possum-ipad-ground-control">Source code</a></p>
+<p>Free and open source, made by volunteers. Not affiliated with or endorsed by ArduPilot or Apple. No cookies, no analytics.</p>
+</footer>
+</body>
+</html>
