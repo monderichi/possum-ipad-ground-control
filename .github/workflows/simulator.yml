@@ -1,0 +1,24 @@
+# The real app in the iPad simulator against a simulated vehicle, with pictures of the screens. By hand only.
+name: Simulator pictures
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  pictures:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the app and take pictures
+        run: |
+          brew install --quiet xcodegen
+          scripts/sim_screenshots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-pictures
+          path: build/sim
+          if-no-files-found: ignore

@@ -31,8 +31,9 @@ scripts/package_ipa.sh                     # builds the app file
 
 1. Branch from `main`; one topic per pull request.
 2. Say what changed, why, and how you tested it. "Not tested on a real iPad" is a good answer, silence is not.
-3. Add a line to `testing/FIX_LOG.md` for a fix. After a visible change, take the README pictures again (`scripts/readme_screenshots.sh`).
-4. One of the maintainers reviews and merges.
+3. Add a line to `testing/FIX_LOG.md` for a fix, and one to `CHANGELOG.md` under *Unreleased* if users notice the change. After a visible change, take the README pictures again (`scripts/readme_screenshots.sh`).
+4. GitHub tests every pull request (*CI*): texts and links, website, unit tests, the simulated drone, and an app file you can download from the run. It has to be green.
+5. One of the maintainers reviews and merges.
 
 ## Licence of your contribution
 

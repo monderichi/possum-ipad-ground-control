@@ -29,6 +29,9 @@ scripts/package_ipa.sh                              # the app file
 `testing/README.md` explains the kit: fake drone with about 40 faults, ArduPilot in simulation (`run.py sitl`), Thread Sanitizer (`HARNESS_SANITIZE=thread`). Never build beside a
 running screen test, the tests time out. macOS has to allow UI automation once; if it does not, ask, do not loop.
 
+GitHub runs the same checks on every pull request (`.github/workflows/ci.yml`; *CI passed* sums them up). For texts: `scripts/check_docs.py`, `scripts/check_public.py`,
+`scripts/check_website.py`. A release is a tag, see `docs/OPEN_SOURCE.md`; never make one without a maintainer's yes.
+
 ## Limits of the platform
 
 - iOS 16 APIs only. The app is signed with a free Apple ID: no special entitlements, so **no UDP broadcast or multicast** and no USB serial. Every link is unicast.

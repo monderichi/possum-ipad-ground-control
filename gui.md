@@ -1,6 +1,6 @@
 # Possum Pilot — Complete GUI & Engineering Handoff Specification (`gui.md`)
 
-> **Interactive Reference Prototype:** [`prototype/ipad-gcs-ui.html`](prototype/ipad-gcs-ui.html) (100% offline self-contained HTML5/JS prototype using 175 real cached Web Mercator tiles in [`prototype/tiles/`](prototype/tiles/) via [`prototype/fetch_tiles.py`](prototype/fetch_tiles.py))  
+> **Interactive Reference Prototype:** [`prototype/ipad-gcs-ui.html`](prototype/ipad-gcs-ui.html) (100% offline self-contained HTML5/JS prototype using 175 real cached Web Mercator tiles in `prototype/tiles/` (not in the repository) via [`prototype/fetch_tiles.py`](prototype/fetch_tiles.py))  
 > **Target Codebase:** SwiftUI iPadOS App in `App/` + `Packages/MAVLinkKit/`  
 > **Purpose:** Complete UI/UX, interaction, telemetry, formula, and Swift integration specification so an iOS/MAVLink engineer can wire every prototyped screen and feature directly to live vehicles (**ArduPilot** primary, **PX4** adapter, optional **INAV MSPv2**).
 

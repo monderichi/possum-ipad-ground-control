@@ -1,0 +1,102 @@
+# Tests every change. "CI passed" is the one check to require for main (Settings > Rules).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # the release runs the same tests
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  texts:
+    name: Texts and website
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.changed.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Nothing private in the files
+        run: python3 scripts/check_public.py
+      - name: README and other documents
+        run: python3 scripts/check_docs.py
+      - name: Website
+        run: python3 scripts/check_website.py
+      - name: Is there anything to build?
+        id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          code=true
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BASE" HEAD | grep -qvE '\.md$|^docs/|^website/' || code=false
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
+  app:
+    name: Unit tests and iPad app
+    needs: texts
+    if: needs.texts.outputs.code == 'true'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests of the MAVLink package
+        run: swift test --package-path Packages/MAVLinkKit
+      - name: Build the app
+        run: |
+          brew install --quiet xcodegen
+          scripts/package_ipa.sh
+      - name: Keep the app file for testers
+        uses: actions/upload-artifact@v4
+        with:
+          name: PossumPilot-iPad-Sideloadly
+          path: build/PossumPilot-iPad-Sideloadly.ipa
+          if-no-files-found: error
+          retention-days: 14
+      - name: Keep the build log after a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore
+
+  drone:
+    name: Simulated drone
+    needs: texts
+    if: needs.texts.outputs.code == 'true'
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app's link and vehicle code without a screen
+        run: testing/harness/build_harness.sh
+      - name: Fly it against the simulated drone and its faults
+        run: python3 testing/scenarios/run.py -j 3 ci
+      - name: Keep the logs after a failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulated-drone-logs
+          path: testing/logs/
+
+  passed:
+    name: CI passed
+    if: always()
+    needs: [texts, app, drone]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed or was not needed
+        run: |
+          echo "${{ join(needs.*.result, ' ') }}"
+          ! echo "${{ join(needs.*.result, ' ') }}" | grep -qE 'failure|cancelled'

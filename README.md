@@ -9,13 +9,16 @@ vehicle and **change parameters**, over Wi-Fi, ExpressLRS, Bluetooth LE, or 4G i
 
 It is **free and open source** (GPLv3): no price, no account, no ads, no tracking.
 
+[![CI](https://github.com/monderichi/possum-ipad-ground-control/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/monderichi/possum-ipad-ground-control/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/monderichi/possum-ipad-ground-control?display_name=release&label=release)](https://github.com/monderichi/possum-ipad-ground-control/releases/latest)
+
 <p align="center">
   <img src="docs/screenshots/01-fly.png" alt="Fly screen: satellite map with a mission, flight display, speed and altitude, and buttons for arming, take-off and return home" width="880">
   <br><em>The Fly screen, connected to a simulated copter that flies a mission</em>
 </p>
 
-> **Nobody has flown a real vehicle with it yet.** It has flown simulated copters, rovers and subs, and it has read a real copter on the bench. The app can arm a vehicle and start its
-> motors. You fly at your own risk: take the propellers off for the first tests, and keep your radio transmitter as the main control.
+> **You fly at your own risk.** The app has been tested on a real drone and with simulated copters, rovers and subs. It can arm a vehicle and start its motors: take the propellers off for
+> the first tests, and keep your radio transmitter as the main control.
 
 ## Quick start
 
@@ -51,15 +54,15 @@ Overpass server. The app asks once before it sends a place to any online service
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/02-plan.png" alt="Plan screen: a mission on the map and the list of its waypoints" width="430">
+  <img src="docs/screenshots/02-plan.png" alt="Plan screen: a mission on the map and the list of its waypoints" width="400">
   &nbsp;
-  <img src="docs/screenshots/03-setup.png" alt="Setup screen: pre-arm checks and the state of each sensor" width="430">
+  <img src="docs/screenshots/03-setup.png" alt="Setup screen: pre-arm checks and the state of each sensor" width="400">
   <br><em>Plan · Setup</em>
 </p>
 <p align="center">
-  <img src="docs/screenshots/04-params.png" alt="Parameter list with groups, search and values" width="430">
+  <img src="docs/screenshots/04-params.png" alt="Parameter list with groups, search and values" width="400">
   &nbsp;
-  <img src="docs/screenshots/05-novice.png" alt="Novice academy: the parts of a drone explained" width="430">
+  <img src="docs/screenshots/05-novice.png" alt="Novice academy: the parts of a drone explained" width="400">
   <br><em>Parameters · Novice academy</em>
 </p>
 
@@ -95,7 +98,7 @@ You need a Mac with Xcode and XcodeGen (`brew install xcodegen`), no paid Apple 
 scripts/package_ipa.sh
 ```
 
-To run it from Xcode instead, see [INSTALL.md](INSTALL.md#way-3-xcode-for-people-who-change-the-code). Tests and the simulated drone are explained in [testing/README.md](testing/README.md).
+Every pull request is tested and built by GitHub, and the app file of each run can be downloaded there for 14 days. To run it from Xcode instead, see [INSTALL.md](INSTALL.md#way-3-xcode-for-people-who-change-the-code). Tests and the simulated drone are explained in [testing/README.md](testing/README.md).
 
 ## Repository layout
 
@@ -104,7 +107,7 @@ App/                     the iPad app (SwiftUI): links, vehicle, map, video, scr
 Packages/MAVLinkKit/     the MAVLink protocol, with unit tests; no user interface
 testing/                 simulated drone, ArduPilot in simulation, screen tests
 tools/                   code generators, helpers for a Raspberry Pi and the bench
-scripts/                 build the app file, take the screenshots, check the website
+scripts/                 build the app file, take the screenshots, check texts and website
 website/                 the project's website
 docs/                    guides, roadmap, specifications of the screens
 project.yml              project description for XcodeGen (the .xcodeproj is generated)
@@ -121,6 +124,7 @@ project.yml              project description for XcodeGen (the .xcodeproj is gen
 | [TESTING.md](TESTING.md) | Test plan for a real iPad and a real vehicle |
 | [testing/README.md](testing/README.md) | Test tools for developers |
 | [docs/CLEANROOM_LOG.md](docs/CLEANROOM_LOG.md) | Where the code comes from |
+| [CHANGELOG.md](CHANGELOG.md) | What is new in each version |
 | [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) | Why the GPLv3, and how a release is made |
 
 ## Status
@@ -128,8 +132,8 @@ project.yml              project description for XcodeGen (the .xcodeproj is gen
 Version 1.0.0 is the first public version.
 
 - **Tested in simulation:** unit tests, 143 scenarios against a faulty simulated drone, and ArduPilot's own simulator for Copter, Rover and Sub. Results: [testing/FIX_LOG.md](testing/FIX_LOG.md).
-- **Tested on a real iPad:** all screens with a simulated copter; reading from a real copter over ExpressLRS and a Raspberry Pi, without flying.
-- **Never tested:** flying, motors, and writing settings or missions with a real vehicle; 4G; real rovers, boats and subs.
+- **Tested on a real iPad and a real drone**, among others over ExpressLRS and a Raspberry Pi.
+- **Not every function has been tried on a real vehicle yet.** Missing are for example 4G, and real rovers, boats and subs.
 - **Not possible or not done:** firmware flashing and ESC calibration (they need USB), several vehicles at once, terrain following, screens of its own for ArduPlane.
 
 ## Help the project

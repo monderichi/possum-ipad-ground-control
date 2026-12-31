@@ -16,10 +16,24 @@ GitHub, and everybody signs it with their own free Apple ID: `INSTALL.md`.
 
 ## Making a release
 
-1. Update `MARKETING_VERSION` in `project.yml` and merge to `main`.
-2. *Actions > Release > Run workflow*, with one or two sentences about what is new. It runs the unit tests, builds the app and publishes it with `apps.json`, the source file for SideStore
-   and AltStore.
-3. Install it on an iPad from the release page.
-4. If the website changed: *Actions > Website > Run workflow* (`docs/site/WEBSITE.md`).
+GitHub does the work (`.github/workflows/release.yml`); it is free for public repositories.
 
-The tag of a release has to stay on the source it was built from: the GPLv3 asks for the source of every published app file.
+1. Raise `MARKETING_VERSION` in `project.yml`, write a chapter for the version in `CHANGELOG.md`, and change the version in the *Status* chapter of the README. Merge to `main`.
+2. Push a tag with the same number, or choose *Actions > Release > Run workflow*:
+
+   ```bash
+   git switch main && git pull && git tag v1.0.1 && git push origin v1.0.1
+   ```
+3. All tests run again. Then GitHub builds the app and publishes it with its checksum and `apps.json`, from which SideStore and AltStore offer the update. If a test fails, or the version,
+   the tag and `CHANGELOG.md` do not fit, nothing is published.
+4. Install it on an iPad from the release page, once, before you tell people.
+5. If the website changed: *Actions > Website > Run workflow* (`docs/site/WEBSITE.md`).
+
+Anybody can check that GitHub built a file from this source:
+
+```bash
+gh attestation verify PossumPilot-iPad-Sideloadly.ipa --repo monderichi/possum-ipad-ground-control
+```
+
+The app file is not signed. Signing it for everybody (TestFlight, App Store) needs a paid Apple account and is not planned. The tag of a release has to stay on the source it was built from:
+the GPLv3 asks for the source of every published app file.

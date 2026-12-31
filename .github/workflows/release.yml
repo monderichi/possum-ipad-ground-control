@@ -1,42 +1,82 @@
-# Builds the unsigned app and publishes it with the source file for SideStore and AltStore.
-# By hand only: Actions > Release > Run workflow. Runs only in a public repository, where standard macOS runners are free.
+# Tests, builds and publishes a version: the app file for Sideloadly, and apps.json, from which SideStore and AltStore update the app.
+#   1. Raise MARKETING_VERSION in project.yml and write the section of that version in CHANGELOG.md, merge to main.
+#   2. git tag v1.2.3 && git push origin v1.2.3        (or: Actions > Release > Run workflow)
+# Only in a public repository, where macOS runners are free. The app is not signed: everybody signs it with their own Apple Account.
 name: Release
 
 on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   workflow_dispatch:
-    inputs:
-      notes:
-        description: What is new, in one or two sentences
-        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
 
 jobs:
-  release:
+  version:
     if: ${{ !github.event.repository.private }}
-    runs-on: macos-15
-    timeout-minutes: 45
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      NOTES: ${{ inputs.notes }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unit tests
-        run: swift test --package-path Packages/MAVLinkKit
+      - name: Version, tag and CHANGELOG.md have to fit
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(python3 scripts/release_notes.py --version)"
+          python3 scripts/release_notes.py > /dev/null
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but project.yml says $VERSION"; exit 1
+          fi
+          if gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -qE "^v${VERSION//./\\.}(-|$)"; then
+            echo "::error::Version $VERSION is already published. Raise MARKETING_VERSION in project.yml"; exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [version, test]
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: write # the release
+      id-token: write # the proof of origin
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+      FILE: PossumPilot-iPad-Sideloadly.ipa
+    steps:
+      - uses: actions/checkout@v4
       - name: Build the app
         run: |
-          brew install xcodegen
-          BUILD="$(date -u +%Y%m%d%H%M)"
-          GITHUB_RUN_NUMBER="$BUILD" scripts/package_ipa.sh
-          VERSION="$(sed -n 's/.*MARKETING_VERSION: *"\(.*\)".*/\1/p' project.yml)"
-          echo "TAG=v$VERSION-build$BUILD" >> "$GITHUB_ENV"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-      - name: Source file for SideStore and AltStore
+          brew install --quiet xcodegen
+          GITHUB_RUN_NUMBER="$(date -u +%Y%m%d%H%M)" scripts/package_ipa.sh
+      - name: Release notes, checksum, and the source file for SideStore and AltStore
         run: |
-          python3 tools/make_app_source.py build/PossumPilot-iPad-Sideloadly.ipa \
-            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/PossumPilot-iPad-Sideloadly.ipa" \
-            --repo "$GITHUB_REPOSITORY" --notes "$NOTES" --out build/apps.json
+          python3 scripts/release_notes.py > build/notes.md
+          python3 tools/make_app_source.py "build/$FILE" \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$FILE" \
+            --repo "$GITHUB_REPOSITORY" --notes "$(cat build/notes.md)" --out build/apps.json
+          (cd build && shasum -a 256 "$FILE" > "$FILE.sha256")
+      - name: Proof that GitHub built this file from this source
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: build/PossumPilot-iPad-Sideloadly.ipa
       - name: Publish
         run: |
-          gh release create "$TAG" build/PossumPilot-iPad-Sideloadly.ipa build/apps.json \
-            --target "$GITHUB_SHA" --title "Possum Pilot $VERSION" --notes "$NOTES"
+          gh release create "v$VERSION" "build/$FILE" "build/$FILE.sha256" build/apps.json \
+            --target "$GITHUB_SHA" --title "Possum Pilot $VERSION" --notes-file build/notes.md
+      - name: Download it again and compare
+        run: |
+          mkdir check && cd check
+          gh release download "v$VERSION" --pattern "$FILE*"
+          shasum -a 256 -c "$FILE.sha256"

@@ -578,3 +578,11 @@ the online lookups (weather, zones, hazards, with the question before them), the
 | Tests | Ground hazard tests use a place at sea; `TESTING.md` had broken characters | unit tests |
 
 Runs: unit 237/237; simulated drone 143/143 on the app code of the release, and the scenarios for continuous integration again on this version; Mac build. **Not run:** the automated screen tests.
+
+## CI and releases (2026-12-31)
+
+| Part | Change | Checked |
+|---|---|---|
+| `ci.yml` | One workflow for every change: texts, website, unit tests, simulated drone, app file. Runs that only change texts do not start a Mac. It replaces two older workflows; the simulated drone ran only by hand before | on the pull request that brought it |
+| `release.yml` | A tag such as `v1.0.1` tests, builds and publishes; checksum and proof of origin; text from `CHANGELOG.md` | its parts on a Mac; the whole only runs with the next version |
+| `scripts/check_docs.py` | Dead links, missing pictures texts, paths and commands that do not exist, version in README and `CHANGELOG.md` | with broken copies |

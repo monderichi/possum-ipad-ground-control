@@ -6,8 +6,8 @@ Checked against the code of 1.0.0 on 2026-12-31. The order is a proposal; the si
 
 | What | Why | Size |
 |---|---|---|
-| **A first real flight**, step by step: bench, hover, mission, return home | nobody has flown a real vehicle with the app | S, needs a pilot |
-| **Writing settings and missions to a real vehicle** | only simulated so far | S, needs a vehicle |
+| **More real flights**, step by step: bench, hover, mission, return home | the app has been tested on one real drone; every other vehicle can show something new | S, needs pilots |
+| **Reports about writing settings and missions to real vehicles** | tested most in simulation | S, needs a vehicle |
 | **Tests by others**: other iPads, rovers, boats, subs, 4G | one copter and one iPad are not enough | ongoing |
 | **Installing with SideStore**, tried once from start to finish | it renews the app on the iPad itself | S |
 

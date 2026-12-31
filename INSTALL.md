@@ -77,4 +77,4 @@ Still stuck? [Open an issue](https://github.com/monderichi/possum-ipad-ground-co
 
 ## Before you fly
 
-You fly at your own risk. Take the propellers off for the first tests, and keep your radio transmitter as the main control. So far nobody has flown a real vehicle with this app.
+You fly at your own risk. Take the propellers off for the first tests, and keep your radio transmitter as the main control. The app has been tested on a real drone, but not every function and not every vehicle.

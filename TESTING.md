@@ -1,7 +1,7 @@
 # Possum Pilot: test plan
 
-Thank you for testing. The app is a native iPad ground station for ArduPilot. It was tested with simulated vehicles, and it has read a real copter on the
-bench. **Nobody has flown a real vehicle with it yet.** That is what this test is for.
+Thank you for testing. The app is a native iPad ground station for ArduPilot. It has been tested on a real
+drone and with simulated vehicles, but not every function, iPad and vehicle. That is what this test is for.
 
 Work through the sections in order. Sections A–F are bench tests (no flying; **propellers off** for
 anything that can spin a motor). Only do section G (flight) when A–F pass and you are at a legal,

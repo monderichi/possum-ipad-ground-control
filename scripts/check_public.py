@@ -2,7 +2,7 @@
 """Looks for things that must not be public: e-mail addresses, home folders, computer names, keys, packed archives, places in pictures.
 
   python3 scripts/check_public.py            # all files in git
-Runs on every pull request (.github/workflows/check.yml). A false alarm: add the exact text to ALLOWED, with the reason.
+Runs on every pull request (.github/workflows/ci.yml). A false alarm: add the exact text to ALLOWED, with the reason.
 """
 import pathlib, re, subprocess, sys
 
