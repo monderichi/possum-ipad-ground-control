@@ -30,6 +30,7 @@ jobs:
           GITHUB_RUN_NUMBER="$BUILD" scripts/package_ipa.sh
           VERSION="$(sed -n 's/.*MARKETING_VERSION: *"\(.*\)".*/\1/p' project.yml)"
           echo "TAG=v$VERSION-build$BUILD" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Source file for SideStore and AltStore
         run: |
           python3 tools/make_app_source.py build/PossumPilot-iPad-Sideloadly.ipa \
@@ -38,4 +39,4 @@ jobs:
       - name: Publish
         run: |
           gh release create "$TAG" build/PossumPilot-iPad-Sideloadly.ipa build/apps.json \
-            --target "$GITHUB_SHA" --title "Possum Pilot ${TAG#v}" --notes "$NOTES"
+            --target "$GITHUB_SHA" --title "Possum Pilot $VERSION" --notes "$NOTES"

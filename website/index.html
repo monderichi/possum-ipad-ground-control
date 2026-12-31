@@ -5,34 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Possum Pilot: free ground control for ArduPilot on the iPad</title>
 <meta name="description" content="Free, open-source iPad app for flying and setting up drones, rovers, boats and subs that run ArduPilot.">
+<meta property="og:title" content="Possum Pilot: free ground control for ArduPilot on the iPad">
+<meta property="og:description" content="Free, open-source iPad app for flying and setting up drones, rovers, boats and subs that run ArduPilot.">
+<meta property="og:image" content="https://monderichi.github.io/possum-ipad-ground-control/img/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="wide">
 <header>
-<nav><a class="brand" href="index.html"><img src="img/logo.webp" width="32" height="32" alt="">Possum Pilot</a><a href="install.html">Install</a><a href="support.html">Help</a><a href="safety.html">Safety</a><a href="https://github.com/monderichi/possum-ipad-ground-control">GitHub</a></nav>
+<nav><a class="brand" href="index.html" aria-current="page"><img src="img/logo.webp" width="32" height="32" alt="">Possum Pilot</a><a href="install.html">Install</a><a href="support.html">Help</a><a href="safety.html">Safety</a><a href="https://github.com/monderichi/possum-ipad-ground-control">GitHub</a></nav>
 </header>
 <main>
-<div class="hero">
-<img class="logo" src="img/logo.webp" width="256" height="256" alt="Possum Pilot logo">
 <h1>Free ground control for ArduPilot on your iPad</h1>
-<p>See your vehicle on the map, plan missions, set it up and watch battery, GPS and failsafes. For multicopters, rovers, boats and underwater vehicles.</p>
-<div class="buttons"><a class="button main" href="install.html">Install it for free</a><a class="button" href="https://github.com/monderichi/possum-ipad-ground-control">Source code</a><a class="button" href="safety.html">Before you fly</a></div>
-<p class="facts">No price, no account with us, no ads, no tracking. iPadOS 16 or later.</p>
-</div>
-<img class="shot" src="img/01-fly.webp" width="1600" height="1200" alt="Fly screen with satellite map, flight path, flight display, speed and altitude, and buttons for arming and returning home">
+<p class="intro">See your vehicle on the map, plan missions, set it up and watch battery, GPS and failsafes. For multicopters, rovers, boats and underwater vehicles.</p>
+<div class="buttons"><a class="button main" href="install.html">Install it</a><a class="button" href="https://github.com/monderichi/possum-ipad-ground-control">Source code</a><a class="button" href="safety.html">Before you fly</a></div>
+<img src="img/01-fly.webp" width="1600" height="1200" alt="Fly screen with satellite map, flight path, flight display, speed and altitude, and buttons for arming and returning home">
 <div class="note"><p><b>So far nobody has flown a real vehicle with this app.</b> It was tested with simulated vehicles, and it has read a real copter on the bench. Careful testers are welcome.</p></div>
+<p>The app costs nothing and has no ads and no tracking. You need an iPad with iPadOS 16 or later.</p>
 <h2>What it does</h2>
-<ul class="cards">
-<li><img src="img/06-actions.webp" width="1600" height="1200" loading="lazy" alt="Action panel with flight modes over the map"><h3>Fly</h3><p>Flight display, map with trail and home, slide to arm or return home, take-off, landing, fly-here, spoken warnings, and a camera picture behind the horizon.</p></li>
-<li><img src="img/02-plan.webp" width="1600" height="1200" loading="lazy" alt="Mission on the map with a list of waypoints"><h3>Plan</h3><p>Missions, geofences, rally points and survey grids. After writing, the app reads the mission back and compares it. Uses standard .waypoints files.</p></li>
-<li><img src="img/03-setup.webp" width="1600" height="1200" loading="lazy" alt="Setup screen with pre-arm checks and sensors"><h3>Set up</h3><p>Pre-arm checks, calibration of sensors and radio, flight modes, motor test, battery and failsafes. Locked while the vehicle is armed.</p></li>
-<li><img src="img/04-params.webp" width="1600" height="1200" loading="lazy" alt="List of parameters with search and groups"><h3>Parameters</h3><p>Search, change, back up and compare all parameters. The app shows the value that the vehicle really stored.</p></li>
-<li><img src="img/05-novice.webp" width="1600" height="1200" loading="lazy" alt="Lessons for beginners"><h3>Learn</h3><p>Novice mode limits speed and height, locks the raw parameters and explains each step. Pro mode opens everything.</p></li>
-<li><h3>Connect</h3><p>Wi-Fi (UDP or TCP), ExpressLRS Wi-Fi, Bluetooth LE, or 4G inside your own VPN. On ExpressLRS and Bluetooth the app asks for less data, so that a narrow link is not flooded.</p><h3>Look back</h3><p>Each connection is recorded and can be replayed. Logs stay on your iPad unless you share them.</p></li>
+<ul class="functions">
+<li><h3>Fly</h3><p>Flight display, map with trail and home, slide to arm or return home, take-off, landing, fly-here, spoken warnings, and a camera picture behind the horizon.</p></li>
+<li><h3>Plan</h3><p>Missions, geofences, rally points and survey grids. After writing, the app reads the mission back and compares it. Uses standard .waypoints files.</p></li>
+<li><h3>Set up</h3><p>Pre-arm checks, calibration of sensors and radio, flight modes, motor test, battery and failsafes. Locked while the vehicle is armed.</p></li>
+<li><h3>Parameters</h3><p>Search, change, back up and compare all parameters. The app shows the value that the vehicle really stored.</p></li>
+<li><h3>Learn</h3><p>Novice mode limits speed and height, locks the raw parameters and explains each step. Pro mode opens everything.</p></li>
+<li><h3>Connect</h3><p>Wi-Fi (UDP or TCP), ExpressLRS Wi-Fi, Bluetooth LE, or 4G inside your own VPN. On ExpressLRS and Bluetooth the app asks for less data, so that a narrow link is not flooded.</p></li>
+<li><h3>Look back</h3><p>Each connection is recorded and can be replayed. Logs stay on your iPad unless you share them.</p></li>
 </ul>
-<h2>Get it in three steps</h2>
-<ol class="steps">
+<div class="pictures">
+<figure><img src="img/02-plan.webp" width="1600" height="1200" loading="lazy" alt="Mission on the map with a list of waypoints"><figcaption>Plan</figcaption></figure>
+<figure><img src="img/03-setup.webp" width="1600" height="1200" loading="lazy" alt="Setup screen with pre-arm checks and sensors"><figcaption>Set up</figcaption></figure>
+<figure><img src="img/04-params.webp" width="1600" height="1200" loading="lazy" alt="List of parameters with search and groups"><figcaption>Parameters</figcaption></figure>
+<figure><img src="img/05-novice.webp" width="1600" height="1200" loading="lazy" alt="Lessons for beginners"><figcaption>Learn</figcaption></figure>
+</div>
+<h2>How to get it</h2>
+<ol>
 <li><b>Download</b> the app file from the <a href="https://github.com/monderichi/possum-ipad-ground-control/releases">releases page</a> and the free program <a href="https://sideloadly.io">Sideloadly</a> for Windows or Mac.</li>
 <li><b>Drag</b> the file into Sideloadly, enter your own free Apple Account and click Start.</li>
 <li><b>Allow</b> the app in the iPad's Settings. Renew it every 7 days, which is Apple's limit for free accounts.</li>
