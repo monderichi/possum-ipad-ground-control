@@ -1,7 +1,7 @@
 // Ground hazards (power lines, railways, main roads, schools, ...) for the Fly and Plan maps, from OpenStreetMap data
 // through an Overpass server. Data © OpenStreetMap contributors, ODbL 1.0. Warnings only, nothing is blocked.
 //
-// There is no built-in server: the public ones do not allow commercial apps, so the user enters the address of a server
+// There is no built-in server: the public ones are meant for light use only, so the user enters the address of a server
 // they run or may use (Setup > Conditions & NFZ). Without one nothing is sent and nothing counts as checked.
 
 import Foundation
@@ -66,8 +66,8 @@ final class GroundHazardService: ObservableObject {
         load()
     }
 
-    /// The rules of this server exclude commercial apps (wiki.openstreetmap.org/wiki/Overpass_API), so the app never offers it.
-    var serverExcludesPaidApps: Bool {
+    /// Volunteers run this server for light use (wiki.openstreetmap.org/wiki/Overpass_API): the settings page says so.
+    var isPublicServer: Bool {
         guard let host = URL(string: server.trimmingCharacters(in: .whitespacesAndNewlines))?.host?.lowercased() else { return false }
         return host == "overpass-api.de" || host.hasSuffix(".overpass-api.de")
     }

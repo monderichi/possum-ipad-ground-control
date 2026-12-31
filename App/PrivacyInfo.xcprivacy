@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- AR-03 (docs/APP_REVIEW_AUDIT.md): privacy manifest. No tracking, no data collected (flight logs and settings stay on
+<!-- Privacy manifest. No tracking, no data collected (flight logs and settings stay on
      the device). Required-reason APIs actually used:
        UserDefaults (settings)                         CA92.1  access info the app itself stored
        systemUptime (link / command timing)            35F9.1  measure elapsed time between in-app events

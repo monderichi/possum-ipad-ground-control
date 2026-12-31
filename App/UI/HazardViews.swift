@@ -153,8 +153,8 @@ struct HazardSettingsCard: View {
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(theme.amberText)
                     .accessibilityIdentifier("setup.hazards.noServer")
-            } else if service.serverExcludesPaidApps {
-                Label("The rules of overpass-api.de do not allow use through a paid app. Enter another server.", systemImage: "exclamationmark.triangle.fill")
+            } else if service.isPublicServer {
+                Label("overpass-api.de is run by volunteers for light use. For regular use enter your own or another server.", systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(theme.amberText)
                     .fixedSize(horizontal: false, vertical: true)
