@@ -4,7 +4,7 @@
   python3 scripts/check_public.py            # all files in git
 Runs on every pull request (.github/workflows/ci.yml). A false alarm: add the exact text to ALLOWED, with the reason.
 """
-import pathlib, re, subprocess, sys
+import pathlib, re, struct, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES = {
@@ -18,6 +18,33 @@ ALLOWED = {
     b"testrealm@host.com": "example in RFC 2617, used by a test",
 }
 ARCHIVES = (".zip", ".xz", ".gz", ".tar", ".7z", ".ipa", ".dmg")
+
+
+def has_position(data):
+    """True if a picture says where it was taken. The position is stored as numbers, so a search for text does not find it."""
+    if b"exif:GPSLatitude" in data:
+        return True
+    start = data.find(b"Exif\0\0") + 6
+    if start < 6:
+        start = data.find(b"eXIf") + 4  # PNG
+    if start < 4:
+        start = data.find(b"EXIF") + 8  # WebP
+    exif = data[start:]
+    order = {b"II": "<", b"MM": ">"}.get(exif[:2])
+    if not order:
+        return False
+    try:
+        first, = struct.unpack_from(order + "I", exif, 4)
+        for k in range(struct.unpack_from(order + "H", exif, first)[0]):
+            tag, _, _, gps = struct.unpack_from(order + "HHII", exif, first + 2 + 12 * k)
+            if tag == 0x8825:  # the block for the position; it may be there without one
+                count, = struct.unpack_from(order + "H", exif, gps)
+                return any(struct.unpack_from(order + "H", exif, gps + 2 + 12 * j)[0] == 2 for j in range(count))
+    except struct.error:
+        pass
+    return False
+
+
 found = []
 for name in subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0"):
     path = ROOT / name
@@ -34,7 +61,9 @@ for name in subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=T
             if m.group(0) not in ALLOWED:
                 line = data.count(b"\n", 0, m.start()) + 1
                 found.append(f"{name}:{line}: {what}: {m.group(0)[:60].decode('utf-8', 'replace')}")
-    if name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and b"GPSLatitude" in data:
+    if name.lower().endswith((".heic", ".heif")):
+        found.append(f"{name}: photo format that cannot be checked here, save it as .jpg")
+    if name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and has_position(data):
         found.append(f"{name}: the picture says where it was taken")
 print("\n".join(found) or "nothing private found")
 sys.exit(1 if found else 0)
